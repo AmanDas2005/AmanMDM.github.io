@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aman Das MDM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            margin: 0;
+        }
+
+        #sidebar-toc {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: #0f0f0f;
+            padding: 20px;
+            overflow-y: auto;
+            border-right: 2px solid #444;
+            box-sizing: border-box;
+        }
+
+        #sidebar-toc h4 {
+            color: #ffffff;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #444;
+        }
+
+        #sidebar-toc ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #sidebar-toc li {
+            margin-bottom: 12px;
+        }
+
+        #sidebar-toc a {
+            color: #4da3ff;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: block;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        #sidebar-toc a:hover {
+            background-color: #1e1e1e;
+            color: #70c0ff;
+        }
+
+        #sidebar-toc .toc-date {
+            font-weight: bold;
+            color: #dddddd;
+            font-size: 0.85em;
+        }
+
+        #sidebar-toc .toc-title {
+            color: #c43e3e;
+            font-style: italic;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        #content {
+            margin-left: 280px;
+            padding: 40px;
+            flex: 1;
+        }
+
+        h1 {
+            border-bottom: 2px solid #444;
+            padding-bottom: 5px;
+            color: #ffffff;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #dddddd;
+        }
+
+        h3 {
+            margin-top: 5px;
+            color: #c43e3e;
+            font-style: italic;
+        }
+
+        section {
+            margin-bottom: 30px;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            scroll-margin-top: 20px;
+        }
+
+        audio {
+            margin-top: 10px;
+            filter: invert(1) hue-rotate(180deg);
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #4da3ff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="sidebar-toc">
+    <h4>Table of Contents</h4>
+    <ul>
+        <li><a href="#entry-1"><span class="toc-date">February 1st, 2026</span><span class="toc-title">Intro to Music</span></a></li>
+        <li><a href="#entry-2"><span class="toc-date">February 2nd, 2026</span><span class="toc-title">"And so, it begins..."</span></a></li>
+        <li><a href="#entry-3"><span class="toc-date">February 3rd, 2026</span><span class="toc-title">"Certified Bruh Moment"</span></a></li>
+        <li><a href="#entry-4"><span class="toc-date">February 5th, 2026</span><span class="toc-title">"This is what hacking sounds like"</span></a></li>
+        <li><a href="#entry-5"><span class="toc-date">February 6th, 2026</span><span class="toc-title">"a real, good, sound discussion"</span></a></li>
+        <li><a href="#entry-6"><span class="toc-date">February 10th, 2026</span><span class="toc-title">"Spam Alert"</span></a></li>
+        <li><a href="#entry-7"><span class="toc-date">February 11th, 2026</span><span class="toc-title">"3 garbage songs"</span></a></li>
+        <li><a href="#entry-8"><span class="toc-date">February 11th, 2026</span><span class="toc-title">"I... Overcooked!"</span></a></li>
+        <li><a href="#entry-9"><span class="toc-date">February 12th, 2026</span><span class="toc-title">"Hype shit."</span></a></li>
+        <li><a href="#entry-10"><span class="toc-date">February 14th, 2026</span><span class="toc-title">"$$$4U"</span></a></li>
+        <li><a href="#entry-11"><span class="toc-date">February 15th, 2026</span><span class="toc-title">"Okay... Maybe not these ones..."</span></a></li>
+        <li><a href="#entry-12"><span class="toc-date">February 16th, 2026</span><span class="toc-title">"Life Advice."</span></a></li>
+        <li><a href="#entry-13"><span class="toc-date">February 17th, 2026</span><span class="toc-title">"Update the Hype"</span></a></li>
+        <li><a href="#entry-14"><span class="toc-date">February 18th, 2026</span><span class="toc-title">"Update the Hype Part 2"</span></a></li>
+        <li><a href="#entry-15"><span class="toc-date">February 18th, 2026</span><span class="toc-title">"New Beat?"</span></a></li>
+        <li><a href="#entry-16"><span class="toc-date">February 20th, 2026</span><span class="toc-title">"Insanity Incarnate"</span></a></li>
+        <li><a href="#entry-17"><span class="toc-date">February 22nd, 2026</span><span class="toc-title">"The Big 3"</span></a></li>
+        <li><a href="#entry-18"><span class="toc-date">February 22nd, 2026</span><span class="toc-title">"Rushed Content"</span></a></li>
+        <li><a href="#entry-19"><span class="toc-date">March 2nd, 2026</span><span class="toc-title">"Bad Music"</span></a></li>
+        <li><a href="#entry-20"><span class="toc-date">March 9th, 2026</span><span class="toc-title">"Waiting Room Colors and UI"</span></a></li>
+        <li><a href="#entry-21"><span class="toc-date">March 11th, 2026</span><span class="toc-title">"Clipboard Aesthetic"</span></a></li>
+        <li><a href="#entry-22"><span class="toc-date">March 13th, 2026</span><span class="toc-title">"UI Implementation"</span></a></li>
+        <li><a href="#entry-23"><span class="toc-date">March 15th, 2026</span><span class="toc-title">"The Most Epic Call of All Time"</span></a></li>
+        <li><a href="#entry-24"><span class="toc-date">March 23rd, 2026</span><span class="toc-title">"Dave's and Buster"</span></a></li>
+        <li><a href="#entry-25"><span class="toc-date">March 24th, 2026</span><span class="toc-title">"The Shutdown of the Local Arcade"</span></a></li>
+        <li><a href="#entry-26"><span class="toc-date">March 26th, 2026</span><span class="toc-title">"sfx, the famous album of 2024..."</span></a></li>
+        <li><a href="#entry-27"><span class="toc-date">March 30th, 2026</span><span class="toc-title">"sfx (deluxe)"</span></a></li>
+        <li><a href="#entry-28"><span class="toc-date">April 10th, 2026</span><span class="toc-title">"Thought I Was Dead"</span></a></li>
+        <li><a href="#entry-29"><span class="toc-date">April 12th & 13th, 2026</span><span class="toc-title">"TWO DAYS?!!!!!"</span></a></li>
+        <li><a href="#entry-30"><span class="toc-date">April 18th, 2026</span><span class="toc-title">"It's the sound of death..."</span></a></li>
+        <li><a href="#entry-31"><span class="toc-date">April 20th, 2026</span><span class="toc-title">"i did work in class lmao"</span></a></li>
+        <li><a href="#entry-32"><span class="toc-date">April 22nd, 2026</span><span class="toc-title">"Are you sick sick or just SIIIIICKKKK?"</span></a></li>
+        <li><a href="#entry-33"><span class="toc-date">April 24th, 2026</span><span class="toc-title">"What to do?"</span></a></li>
+        <li><a href="#entry-34"><span class="toc-date">April 26th & 27th, 2026</span><span class="toc-title">"Final Countdown"</span></a></li>
+        <li><a href="#entry-35"><span class="toc-date">April 28th, 2026</span><span class="toc-title">"Critical Reflection"</span></a></li>
+    </ul>
+</div>
+
+<div id="content">
+
+<h1>Aman Das MDM</h1>
+
+<section id="entry-1">
+    <h2>February 1st, 2026</h2>
+    <h3>LMC 0000 Intro to Music</h3>
+
+    <p>
+        So I did some nonsense on the music end of things. I went over past projects I've made
+        after looking through the OST's of various party games including Mario Party and
+        Overcooked.
+    </p>
+
+    <p>
+        So the thing is that I want my music to not only fit the vibe of the gameplay,
+        but also the vibe of the environment. Through my research and reflection, I came up
+        with some of the core traits that I want my music to have: high energy, fun,
+        and atmospheric.
+    </p>
+
+    <p>
+        I figure, the game taking place on a skyscraper should have the music feel somewhat
+        open. I'm hoping to make a few demos by the weekend so I can discuss what works with
+        the group.
+    </p>
+</section>
+
+<section id="entry-2">
+    <h2>February 2nd, 2026</h2>
+    <h3>"And so, it begins..."</h3>
+
+    <p>
+        I made this really cool atmospheric one using guitars, pianos and synths.
+        It might be a bit too calm but maybe it could work for like a title screen or something.
+    </p>
+
+    <audio controls title="Music Idea 1">
+        <source src="Audio/Music Idea 1.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-3">
+    <h2>February 3rd, 2026</h2>
+    <h3>"Certified Bruh Moment"</h3>
+
+    <p>
+        This new one is really goofy. I made this one lean too much on light and atmospheric
+        because it doesn't really fit the vibe at all.
+    </p>
+
+    <audio controls title="Music Idea 2">
+        <source src="Audio/Music Idea 2.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-4">
+    <h2>February 5th, 2026</h2>
+    <h3>"This is what hacking sounds like"</h3>
+
+    <p>
+        I like this one. It has this weird, digital, arcade-like sound that is upbeat and fun. 
+        I might go further in this direction. The only thing holding me back is that it's not too atmospheric.
+    </p>
+
+    <audio controls title="Music Idea 3">
+        <source src="Audio/Music Idea 3.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-5">
+    <h2>February 6th, 2026</h2>
+    <h3>"a real, good, sound discussion"</h3>
+
+    <p>
+        I went and conferred with the group about the music I've made so far. That gave me time to look back at previous 
+        projects and reflect on what's happening with my progress. The group seemed to like this project, so I will definitely keep that in mind for my next few pieces.
+    </p>
+
+    <audio controls title="Some Nonsense">
+        <source src="Audio/Some Nonsense.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-6">
+    <h2>February 10th, 2026</h2>
+    <h3>"Spam Alert"</h3>
+
+    <p>
+        I'm kinda in a weird creative state right now. I have a lot of ideas and I'm not sure how well any of them mesh with the project, 
+        so I'm just going to make a bunch of stuff and ask the group what works and what doesn't.
+    </p>
+</section>
+
+<section id="entry-7">
+    <h2>February 11th, 2026</h2>
+    <h3>"3 garbage songs"</h3>
+
+    <p>
+        Read the title lol! Floaty Remix Beat is just an alternate version of Music Idea 1. 
+    </p>
+
+    <audio controls title="Floaty Remix Beat">
+        <source src="Audio/Floaty Remix Beat.m4a" type="audio/mp4">
+    </audio>
+
+    <p>
+        Heavy Bass is just so goofy. It has atmosphere. That's for sure. 
+    </p>
+
+    <audio controls title="HEAVY bass">
+        <source src="Audio/HEAVY bass.m4a" type="audio/mp4">
+    </audio>
+
+    <p>
+        This is literally just the combat music from Twilight Princess. I'm just hearing it. 
+    </p>
+
+    <audio controls title="Weird Random Chaotic Beat">
+        <source src="Audio/Weird Random Chaotic Beat.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-8">
+    <h2>February 11th, 2026</h2>
+    <h3>"I... Overcooked! (I'm so sorry)"</h3>
+
+    <p>
+        Cold Beat 
+    </p>
+
+    <audio controls title="Cold Beat">
+        <source src="Audio/Cold beat.m4a" type="audio/mp4">
+    </audio>
+
+    <p>
+        Cool Beat (I swear it's different)
+    </p>
+
+    <audio controls title="Cool Beat">
+        <source src="Audio/Cool beat.m4a" type="audio/mp4">
+    </audio>
+
+    <p>
+        Cold beat might not be fun enough low key but cool beat is a good start
+    </p>
+</section>
+
+<section id="entry-9">
+    <h2>February 12th, 2026</h2>
+    <h3>"Hype shit."</h3>
+
+    <p>
+        The music has to give a more energetic vibe with an exciting tone. 
+        However, I want to capture atmosphere and airy effects. I'm trying to work 
+        on mastering the music with a spacey effect so we feel the energy of being 
+        out in the air or high above on a building.
+    </p>
+
+    <audio controls title="Hype Shit">
+        <source src="Audio/Hype Shit.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-10">
+    <h2>February 14th, 2026</h2>
+    <h3>"$$$4U"</h3>
+
+    <p>
+        Quite a few here. Let's start with Dune Ass Beat. This one feels heavenly and then it
+        becomes dark club/trap energy. 100 percent using this for something because it's too epic.
+    </p>
+
+    <audio controls title="Dune Ass Beat">
+        <source src="Audio/Dune Ass Beat.m4a" type="audio/mp4">
+    </audio>
+
+    <p>
+        This one do be sounding like an alternate take on an underground level from mario. Could 
+        be fun for some game mode if I work on it some more.
+    </p>
+
+    <audio controls title="Strange Pause Beat">
+        <source src="Audio/Strange Pause Beat.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-11">
+    <h2>February 15th, 2026</h2>
+    <h3>"Okay... Maybe not these ones..."</h3>
+
+    <p>
+        I think I made 2 songs that could potentially work for title screen since they're atmospheric
+        and pretty chill. However, they don't necessarily work for the chaotic fun vibe so we might have to
+        can these honestly.
+
+        This first one is pretty cool. It was made on one instrument on different octaves and it gives a cool,
+        contemplative, reflective vibe and a bit of underground again in a strange way.
+    </p>
+
+    <audio controls title="Strangely Fitting Music">
+        <source src="Audio/Strangely Fitting Music.m4a" type="audio/mp4">
+    </audio>
+
+    <p>
+        This other one is very very very atmospheric but I have to do something about the low energy.
+        The issue is that when I add more elements, it gets too chaotic and muddled, so finding a middle 
+        ground may be tough.
+    </p>
+
+    <audio controls title="Serene Experience Beat">
+        <source src="Audio/Serene Experience Beat.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-12">
+    <h2>February 16th, 2026</h2>
+    <h3>"Life Advice."</h3>
+
+    <p>
+        Evan was really helpful and he gave me his thoughts on all of the songs I've uploaded so far.
+        Right now, the top 2 are strange pause beat and hype shit, so I will absolutely be updating those.
+    </p>
+</section>
+
+<section id="entry-13">
+    <h2>February 17th, 2026</h2>
+    <h3>"Update the Hype"</h3>
+
+    <p>
+        I'm updating Hype Shit. Seems like the best course of action since it matches the vibe the
+        best. Currently, this is a good start but I want to make it more dynamic because it's kinda 
+        repetitive. Maybe I'll add synyhs or very light keys in the background to give it a little 
+        more pizzazz or something stupid like that lollll
+    </p>
+</section>
+
+<section id="entry-14">
+    <h2>February 18th, 2026</h2>
+    <h3>"Update the Hype Part 2"</h3>
+
+    <p>
+        Added soft bells to make it a little more interesting towards the middle portion. Sounds
+        a little out of place. Need to adjust. Currently, I made a temp fix by making the notes 
+        change pitch based on the portion. I also added some low bass notes on the lead guitar 
+        to create a percussion effect. Gives a mechanical feel in a way which is fitting for the 
+        characters in the game. 
+    </p>
+
+    <audio controls title="The Beat That's Okay">
+        <source src="Audio/The Beat That's Okay.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-15">
+    <h2>February 18th, 2026</h2>
+    <h3>"New Beat?"</h3>
+
+    <p>
+        I made this interesting one called Getty Images Type Beat which honestly fits the atmospheric,
+        fun vibe to a tee. I'm quite happy with it so far. Not sure what to adjust, really. 
+    </p>
+
+    <audio controls title="getty images type beat">
+        <source src="Audio/getty images type beat.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-16">
+    <h2>February 20th, 2026</h2>
+    <h3>"Insanity Incarnate"</h3>
+
+    <p>
+        So, this one might be a little intense, but I believe that for a hard mode or difficult level,
+        this does contain the high energy atmosphere that I'm going for. I'm honestly unsure if I should 
+        soften the sound because if I do that, then the energy is lost.
+    </p>
+
+    <audio controls title="switch beat">
+        <source src="Audio/switch beat.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-17">
+    <h2>February 22nd, 2026</h2>
+    <h3>"The Big 3"</h3>
+
+    <p>
+        Got confirmation for music from the group. Going with these ones for the demo:
+    </p>
+
+    <audio controls title="The Beat That's Okay">
+        <source src="Audio/The Beat That's Okay.m4a" type="audio/mp4">
+    </audio>
+
+    <audio controls title="getty images type beat">
+        <source src="Audio/getty images type beat.m4a" type="audio/mp4">
+    </audio>
+    
+    <audio controls title="switch beat">
+        <source src="Audio/switch beat.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-18">
+    <h2>February 22nd, 2026</h2>
+    <h3>"Rushed Content"</h3>
+
+    <p>
+        Woke up kinda late and I had like 10 minutes to make a video for the demo with all 3 musics
+        to show the class. I accidently made the text move and I didn't have time to fix it because I 
+        already exported. As we always say, "It's not a bug. It's a feature." Sooooo yeah. Whatever.
+        Here's the video: https://youtu.be/ID5rAaIGdoU
+    </p>
+</section>
+
+<section id="entry-19">
+    <h2>March 2nd, 2026</h2>
+    <h3>"Bad Music"</h3>
+
+    <p>
+        I made some music and oh god! It is not fitting at all. I thought I could make something fun 
+        and upbeat and while it kinda feels like that, it doesn't fit the vibe at all. Kinda 
+        disappointing. I'll probably reflect and start from scratch. 
+    </p>
+
+    <audio controls title="no just no">
+        <source src="Audio/no just no.m4a" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-20">
+    <h2>March 9th, 2026</h2>
+    <h3>"Waiting Room Colors and UI"</h3>
+
+    <p>
+        On the waiting room, I was trying to figure out how to make it look more dynamic and interesting. 
+        I worked with Leon to come up with the idea of presenting the player icons as tags. Then, I made 
+        it so the add player button is a shadow of a tag using color transparency. Making it look like a 
+        shadow while still being visible and within the style of the game took a bit of tweaking, but Leon 
+        and I were able to come up with something that fits well. 
+    </p>
+
+    <img src="Images/UI Design 1.png" alt="Waiting Room UI">
+</section>
+
+<section id="entry-21">
+    <h2>March 11th, 2026</h2>
+    <h3>"Clipboard Aesthetic"</h3>
+
+    <p>
+        I worked on trying to make a better looking UI for the invite players system. The logic I used was that 
+        lots of construction jobs take attendance of the workers, so to make it feel more immersive and appealing, 
+        a clipboard could be used for the background of the screen. Making it fit the game's themes was slightly 
+        difficult, but I did this by using the basic shapes, shadows, and colors of the other UI and it seemed to 
+        fit the style fairly well.
+    </p>
+
+    <img src="Images/UI Design 2.png" alt="Invite UI">
+</section>
+
+<section id="entry-22">
+    <h2>March 13th, 2026</h2>
+    <h3>"UI Implementation"</h3>
+
+    <p>
+        It's my dad's birthday! Yayyyyy!!!! In completely unrelated and less relevant news, on the group discord call, 
+        Leon and I discussed further UI adjustments and implementation. We did a lot of testing and eventually began 
+        adding button animations to some of the interactable elements. For some reason, the controller implementation 
+        for UI interactions are not working as intended and it's very difficult to tell which button is being selected 
+        when using a controller, so that is something we need to fix.
+    </p>
+</section>
+
+<section id="entry-23">
+    <h2>March 15th, 2026</h2>
+    <h3>"The Most Epic Call of All Time"</h3>
+
+    <p>
+        Very late in the night, and crossing over into the 16th, Quang and I were on a call together getting prepared for 
+        things to demo. I tried to help him, provide new ideas, and brainstorm. I came up with the idea of creating a sqeegee 
+        spawner object that is dependent on player count for how many it spawns. Also, somewhat unrelated, but I had the idea for 
+        an infinite window washing mode, somewhat akin to Pac-Man 256 where you and your group have to keep cleaning windows, floor
+        by floor, as efficiently as possible and you have to not get caught off-screen by the auto-scroll. It really pushes the multiplayer
+        aspect of the game as it would require a lot of continuous cooperation to be successful. Plus, it's cool because it's an implementation 
+        that's fairly novel. Just a thought, but I figured I would note it somewhere. 
+    </p>
+</section>
+
+<section id="entry-24">
+    <h2>March 23rd, 2026</h2>
+    <h3>"Dave's and Buster"</h3>
+
+    <p>
+        I decided to go back to basics with this one. I looked at party games and just made something fun. This one gives arcade game energy 
+        and I feel like it fits a vibe. I am struggling a bit on instruments but I think it sounds pretty cool. Hopefully they like it.
+    </p>
+
+    <audio controls title="Fire Beat">
+        <source src="Audio/Window_Pains_Level_Music_1.wav" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-25">
+    <h2>March 24th, 2026</h2>
+    <h3>"The Shutdown of the Local Arcade"</h3>
+
+    <p>
+        Okay! This title is dramatic as hell. I was right. Instruments need to change. I think in making an arcade-like beat, I made it too electronicy 
+        so that's gotta be different. So, now I'm stuck. No matter how I change it, it just sounds worse. I don't know. I might just use it as a placeholder
+        for right now because the group still enjoyed it. RIP
+    </p>
+</section>
+
+<section id="entry-26">
+    <h2>March 26th, 2026</h2>
+    <h3>"sfx, the famous album of 2024 from lendrick kamar"</h3>
+
+    <p>
+        I'm taking a break from music for a minute. I made a sound effect! Yay! This is for the rig controller. When the player is in control of the rig,
+        it will play this sound. I probably could have wasted less time getting the pitch right but who cares. Oh, yeah! I also made a spray sound too. Sounds 
+        like a toilet lol! It's beautiful!!!! 
+    </p>
+
+    <audio controls title="Rig Control SFX">
+        <source src="Audio/Rig_Control_Sound.wav" type="audio/mp4">
+    </audio>
+
+    <audio controls title="Toilet LMAO">
+        <source src="Audio/Water_Gun_Sound.wav" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-27">
+    <h2>March 30th, 2026</h2>
+    <h3>"sfx (deluxe)"</h3>
+
+    <p>
+        Just listen to this! Ah, yes! Beautiful sound of things being wiped on glass... Wonderful! (This is for squeegee noise btw and all I did was find a noise
+        online and mess around with it so much in terms of pitch, speed, and length)
+    </p>
+
+    <audio controls title="Rig Control SFX">
+        <source src="Audio/Squeegee_Noise.wav" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-28">
+    <h2>April 10th, 2026</h2>
+    <h3>"Thought I Was Dead"</h3>
+
+    <p>
+        I'm not going to lie. I've been swamped with work for other classes and haven't been able to pay much attention here. However, today I did make some good 
+        progress. After a call with the group, we wanted to make some updates to the game and I added music! WOOHOO!!! Title screen and Game now have a functional OST.
+    </p>
+</section>
+
+<section id="entry-29">
+    <h2>April 12th & 13th, 2026</h2>
+    <h3>"TWO DAYS?!!!!!"</h3>
+
+    <p>
+        Sound effects are hard. I'm being so for real. See? Accoriding to our research, we're supposed to make things work in a way so players don't find it impossible
+        play our silly game. However, Unity hates me. The implementation was either the easiest thing in the world sometimes or it was a nightmare. For some reason,
+        the squeegee noise didn't work properly because it kept overlapping, so I made it work through a loop that stops when it's not cleaning. The water gun had to 
+        overlap so I had it do that. However, the sfx clip was too long and it sounded bad, so I changed it to a new one after getting some sleep. It's linked here. Rig control 
+        was easy, but it took me a minute to figure out what to change. But yeah. The game has some semblance of sound design. It's dreadful! (but everyone can hear the sounds so it's not
+        completely horrible)
+    </p>
+
+    <audio controls title="Not a toilet">
+        <source src="Audio/Water_Gun_SFX_2.wav" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-30">
+    <h2>April 18th, 2026</h2>
+    <h3>"It's the sound of death..."</h3>
+
+    <p>
+        I made this cool sound. I don't even know what to say about it. It can be used for the death sound because it sounds like it lol. It might be too intense, but I mean, death is
+        intense, you know?
+    </p>
+
+    <audio controls title="Not a toilet">
+        <source src="Audio/death.wav" type="audio/mp4">
+    </audio>
+</section>
+
+
+<section id="entry-31">
+    <h2>April 20th, 2026</h2>
+    <h3>"i did work in class lmao"</h3>
+        
+    <p>
+        Check this out! I made some music for the lobby/browse screens. It gives hotel waiting room vibes with a touch of Wii Fit for good measure. I feel like nobody knows what I'm talking
+        about, but I swear it makes sense. Working with some of the effects to make the sound atmospheric, but not overdone was a bit of an issue. I feel like with the current amount of spatial
+        effects, it gets a decent balance. But, whatever. You can take a listen and decide for yourself. 
+    </p>
+
+    <audio controls title="Not a toilet">
+        <source src="Audio/window_washer_find_players_screen.wav" type="audio/mp4">
+    </audio>
+</section>
+
+
+<section id="entry-32">
+    <h2>April 22nd, 2026</h2>
+    <h3>"Are you sick sick or just SIIIIICKKKK?"</h3>
+        I am not feeling well. That's unfortunate. What's a better remedy for sickness than doing your hw? Luckily for me, my homework is totally not stressful whatsoever and all I have to do is 
+        make music. (I'm lying.) But, anyway. I wanted something for the title screen. I kinda just sat there for a few hours contemplating what to make. I literally went and started over so many times
+        because nothing was fitting the vibe. Either too slow, too chaotic, or too depressing. I don't know what's happening. But anyway, I made this thing. I used synths and higher pitched melodies to
+        give it a playful and fun vibe. There is a lot of atmosphere with this one too. I feel like for right now, it kinda fits the tone we're going for. 
+    <p>
+        
+    </p>
+
+    <audio controls title="Not a toilet">
+        <source src="Audio/Window_Pains_Title_Screen.wav" type="audio/mp4">
+    </audio>
+</section>
+
+
+<section id="entry-33">
+    <h2>April 24th, 2026</h2>
+    <h3>"What to do?"</h3>
+        So, I've been spending this whole semester trying to fix the level music. I don't know why it was such a hard time, but it would never fit. I made this one a few weeks ago that had the perfect, fun
+        energy I was looking for, but it was just a bit too electronic-y for my liking (and the group's). However, I still liked it. So. What did I do? I used it anyway lol. I did, however, make some crucial
+        fixes. I removed this one synth and that alone made it sound much more natural. I also added some wind sound effects to the background of the music so it adds a bit more atmosphere and it just sounds 
+        cool. I also reorganized all the elements. What I realized was that this was in the background of a level, so I don't have to make anything too complex or dynamic. It just has to be a tone-setter. With 
+        this in mind, I was finally able to conclude this damn level music! Oh! My! God!
+    <p>
+        
+    </p>
+
+    <audio controls title="Not a toilet">
+        <source src="Audio/Window_Pains_Level_Music_1 update.wav" type="audio/mp4">
+    </audio>
+</section>
+
+<section id="entry-34">
+    <h2>April 26th & 27th, 2026</h2>
+    <h3>"Final Countdown"</h3>
+        I've worked on sound before for the game. All I've had to do so far were simple script changes and adding and dropping music files. But, as I said before, Unity does in fact hate me. So, of course,
+        something simple took me multiple hours. And all of this just to realize how simple the solution was. So, basically, I wanted to add the browse/lobby music. Should be simple enough. NOPE! First, I 
+        couldn't even get the title screen music and the lobby music to stop intersecting with each other. I had to update the lobby view script and have it take in 2 objects so it can mute and unmute the 
+        sounds. But, then, I figured out that browse and lobby fuction separately, so I had to duplicate my lobby sound and place it in for browse, do a similar script update, and it should work! NOPE!
+        Now, the browse screen was working, but the lobby screen would force the title screen music anyway! Apparently the lobby and browse scripts were colliding and that's the problem. After trying many
+        things for a long time, the solution was just to add a single conditional. I hate everything. Anyway, outside of that, the death SFX wasn't fitting the vibe or the time constraint of the death screen,
+        so I just used the Rig Control SFX. Yeah. I'm done. See you at demo. 
+    <p>
+        
+    </p>
+</section>
+
+<section id="entry-35">
+    <h2>April 28th, 2026</h2>
+    <h3>"Critical Reflection"</h3>
+        I initially started all of this on a basic perspective of sound design. There were some core tasks that existed such as making level music and making sound effects that, regardless of
+        any research, would have had to been implemented at some point. For me, my take on the research we did had more to do with the gameplay feel and multiplayer experience rather than an 
+        explicit showcase of the material. As shown throughout pretty much everything I did the whole semester, I placed a heavy emphasis on the tone and vibe as, when players interact with the
+        game, they should feel completely immersed while still incentivizing cooperation. However, this is made very difficult from a sound design end. I can positively say that the shared experiences
+        between players, whether that be the gameplay or the feel, allows the cooperative gameplay to flourish. Indicators like sound effects being heard by all players allows all of them to have
+        a connection between each other without distracting them from their own flow. Anyway. That's my progress from this semester. Sound design is cool. Okay byeeeeeeeee :)
+    <p>
+        
+    </p>
+</section>
+
+</div>
+
+</body>
+</html>
